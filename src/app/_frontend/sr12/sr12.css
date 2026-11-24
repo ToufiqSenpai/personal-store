@@ -1,0 +1,7 @@
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/sr12-assets/playfair-display-latin.woff2') format('woff2');
+}
