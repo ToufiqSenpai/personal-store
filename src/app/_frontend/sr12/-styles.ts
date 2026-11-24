@@ -1,5 +1,5 @@
 import * as stylex from '@stylexjs/stylex'
-import { tokens } from './-tokens.stylex'
+import { faqTriggerMarker, tokens } from './-tokens.stylex'
 
 export const styles = stylex.create({
   container: {
@@ -17,7 +17,7 @@ export const styles = stylex.create({
     alignItems: 'center',
     flexWrap: 'wrap',
     gap: 16,
-    paddingBlock: 24,
+    paddingBlock: { default: 16, '@media (min-width: 768px)': 24 },
     borderBottom: `1px solid ${tokens['--sr12-color-border']}`,
   },
   logo: { width: 72, height: 72, objectFit: 'contain' },
@@ -56,7 +56,7 @@ export const styles = stylex.create({
     },
     alignItems: 'center',
     gap: { default: 32, '@media (min-width: 768px)': 48 },
-    paddingBlock: 48,
+    paddingBlock: { default: 32, '@media (min-width: 768px)': 48 },
   },
   h1: {
     fontFamily: tokens['--sr12-text-heading'],
@@ -272,8 +272,12 @@ export const styles = stylex.create({
     paddingBottom: 20,
     color: tokens['--sr12-color-muted'],
   },
-  faqIcon: { flexShrink: 0, width: 20, height: 20 },
-  faqIconOpen: { rotate: '180deg' },
+  faqIcon: {
+    flexShrink: 0,
+    width: 20,
+    height: 20,
+    rotate: { default: '0deg', [stylex.when.ancestor('[data-open]', faqTriggerMarker)]: '180deg' },
+  },
   contactBand: {
     backgroundColor: tokens['--sr12-color-brand'],
     color: tokens['--sr12-color-surface'],

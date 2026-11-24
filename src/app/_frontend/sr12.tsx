@@ -13,6 +13,7 @@ import {
 import { DevStyleX } from './sr12/-dev-stylex'
 import { SR12FAQ } from './sr12/-faq'
 import fontStyles from './sr12/sr12.css?url'
+import layerStyles from './sr12/sr12.layers.css?url'
 import { styles } from './sr12/-styles'
 import { SR12Theme } from './sr12/-theme'
 
@@ -45,6 +46,7 @@ export const Route = createFileRoute('/_frontend/sr12')({
     ],
     links: [
       { rel: 'canonical', href: canonical },
+      { rel: 'stylesheet', href: layerStyles },
       { rel: 'stylesheet', href: fontStyles },
       ...(import.meta.env.DEV ? [{ rel: 'stylesheet', href: '/virtual:stylex.css' }] : []),
     ],

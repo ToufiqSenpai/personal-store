@@ -31,8 +31,10 @@ Historical network and factory information is qualified and attributed to the da
 
 ## Verification
 
-- TypeScript passes.
-- Production build passes. An initial Windows RSC temporary-directory rename failed with `EPERM`; a retry passed without deleting caches or changing the toolchain.
-- The existing lint command reports two pre-existing server unsafe-assertion errors; no server code was changed.
-- Temporary, uncommitted pre-flight checks cover StyleX Vite 8 HMR, CSS emission/isolation, route metadata, visible FAQ/JSON-LD parity, keyboard interaction, WhatsApp prefill, and layouts at 1280/768/390/375px. No persistent automated test suite was added.
+- Final `bunx tsc --noEmit` and `bun run build` pass (exit 0). An initial Windows RSC temporary-directory rename failed with `EPERM`; a retry passed without deleting caches or changing the toolchain.
+- Lint scoped to changed source files passes (exit 0). `bun run lint` reports two pre-existing server unsafe-assertion errors (exit 1); no server code was changed.
+- Earlier temporary pre-flight checks passed for StyleX Vite 8 HMR, CSS emission/isolation, route metadata, visible FAQ/JSON-LD parity, keyboard interaction, the UI SDK agent bridge, WhatsApp prefill, and widths 1280/768/390/375px at a 900px viewport height. No persistent automated test suite was added.
+- Review found the hero CTA partly covered at 375×667. Mobile spacing was reduced; the FAQ chevron now uses `data-open`, and `@layer ui-sdk` is declared in a separate route-only stylesheet. Shared styles and the font-face-only stylesheet remain unchanged.
+- StyleX requires `defineMarker()` in a `.stylex.ts` module. Moving it from `-styles.ts` to `-tokens.stylex.ts` resolves the compiler error; the final production build passes.
+- Final smoke checks were stopped at the user's request. Earlier checks passed before the review fixes; the final mobile spacing and chevron changes have not been rechecked in the browser.
 - The Reseller's manual visual and copy review is still required. Nothing has been pushed or deployed.

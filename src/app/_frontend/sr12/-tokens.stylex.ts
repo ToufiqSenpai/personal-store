@@ -1,5 +1,7 @@
 import * as stylex from '@stylexjs/stylex'
 
+export const faqTriggerMarker = stylex.defineMarker()
+
 export const tokens = stylex.defineVars({
   '--sr12-color-brand': 'initial',
   '--sr12-color-surface': 'initial',
