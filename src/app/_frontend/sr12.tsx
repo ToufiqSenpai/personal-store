@@ -71,7 +71,7 @@ export const Route = createFileRoute('/_frontend/sr12')({
               })),
             },
           ],
-        }).replace(/</g, '\\u003c'),
+        }).replaceAll('<', String.raw`\u003c`),
       },
     ],
   }),
@@ -93,7 +93,10 @@ function SR12Page() {
         Langsung ke konten
       </a>
       <main id="sr12-main" tabIndex={-1}>
-        <section aria-labelledby="sr12-title" {...stylex.props(styles.container, styles.heroSection)}>
+        <section
+          aria-labelledby="sr12-title"
+          {...stylex.props(styles.container, styles.heroSection)}
+        >
           <header {...stylex.props(styles.header)}>
             <div {...stylex.props(styles.brandLockup)}>
               <img
@@ -128,7 +131,7 @@ function SR12Page() {
               </p>
               <div {...stylex.props(styles.actions)}>
                 <Button
-                  render={<a href={whatsappUrl} />}
+                  render={<a href={whatsappUrl} aria-label="Konsultasi Gratis via WhatsApp" />}
                   {...stylex.props(styles.button)}
                 >
                   Konsultasi Gratis via WhatsApp <Arrow />
@@ -289,7 +292,7 @@ function SR12Page() {
                 </p>
               </div>
               <Button
-                render={<a href={whatsappUrl} />}
+                render={<a href={whatsappUrl} aria-label="Tanyakan produk SR12" />}
                 {...stylex.props(styles.button, styles.contactButton)}
               >
                 Tanyakan produk SR12 <Arrow />
@@ -300,7 +303,7 @@ function SR12Page() {
       </main>
       <div {...stylex.props(styles.sticky)}>
         <Button
-          render={<a href={whatsappUrl} />}
+          render={<a href={whatsappUrl} aria-label="Chat kami via WhatsApp" />}
           {...stylex.props(styles.button, styles.fullWidth)}
         >
           Chat kami via WhatsApp <Arrow />
