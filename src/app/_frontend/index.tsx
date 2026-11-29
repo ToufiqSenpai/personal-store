@@ -21,6 +21,7 @@ function HomePage() {
           />
         </picture>
         <h1>Welcome to your new project.</h1>
+        <a href="/sr12">Lihat produk SR12</a>
         <div className="links">
           <a className="admin" href="/admin" rel="noopener noreferrer" target="_blank">
             Go to admin panel

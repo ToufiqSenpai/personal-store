@@ -1,5 +1,6 @@
 import { withPayload } from '@payloadcms/tanstack-start'
 import { tanstackStart } from '@tanstack/react-start/plugin/vite'
+import stylex from '@stylexjs/unplugin'
 import viteReact from '@vitejs/plugin-react'
 import rsc from '@vitejs/plugin-rsc'
 import path from 'node:path'
@@ -12,15 +13,23 @@ export default defineConfig(
   withPayload(
     ({ pluginOptions }) => ({
       plugins: [
+        stylex.vite({
+          useCSSLayers: false,
+          aliases: { '@/*': [path.resolve(__dirname, 'src/*')] },
+          unstable_moduleResolution: { type: 'commonJS' },
+          devPersistToDisk: true,
+          cssInjectionTarget: (fileName) => /sr12-[^/]+\.css$/.test(fileName),
+        }),
         rsc(pluginOptions.rsc),
         tanstackStart({
           ...pluginOptions.tanstackStart,
           // Needed when Vite runs in middlewareMode inside our Elysia dev server:
           // otherwise TanStack skips installing its SSR request middleware.
-          vite: { ...pluginOptions.tanstackStart?.vite, installDevServerMiddleware: true },
+          vite: { ...pluginOptions.tanstackStart.vite, installDevServerMiddleware: true },
         }),
         viteReact(pluginOptions.react),
       ],
+      envPrefix: ['VITE_', 'SR12_SITE_URL'],
       resolve: {
         alias: {
           '@/': `${path.resolve(__dirname, 'src')}/`,

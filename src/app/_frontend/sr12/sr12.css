@@ -1,0 +1,7 @@
+@font-face {
+  font-family: 'Fraunces Variable';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/sr12-assets/fraunces-latin-wght-normal.woff2') format('woff2-variations');
+}
