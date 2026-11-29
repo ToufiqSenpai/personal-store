@@ -11,6 +11,8 @@ export const tokens = stylex.defineVars({
   '--sr12-color-border': 'initial',
   '--sr12-color-card': 'initial',
   '--sr12-color-tint': 'initial',
+  '--sr12-color-trust-bg': 'initial',
+  '--sr12-color-trust-border': 'initial',
   '--sr12-text-heading': 'initial',
   '--sr12-text-body': 'initial',
   '--sr12-space-inline': 'initial',

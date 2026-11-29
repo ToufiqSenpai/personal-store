@@ -28,18 +28,17 @@ export function SR12FAQ() {
         <AccordionItem key={faq.id} value={faq.id} {...stylex.props(styles.faqItem)}>
           <AccordionHeader {...stylex.props(styles.faqHeader)}>
             <AccordionTrigger {...stylex.props(styles.faqTrigger, faqTriggerMarker)}>
-              {faq.question}
-              <svg
-                {...stylex.props(styles.faqIcon)}
-                viewBox="0 0 24 24"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path d="m6 9 6 6 6-6" stroke="currentColor" strokeWidth="1.5" />
-              </svg>
+              <span {...stylex.props(styles.faqQuestion)}>{faq.question}</span>
+              <span {...stylex.props(styles.faqIndicator)} aria-hidden="true">
+                <svg {...stylex.props(styles.faqIcon)} viewBox="0 0 24 24" fill="none">
+                  <path d="m6 9 6 6 6-6" stroke="currentColor" strokeWidth="1.5" />
+                </svg>
+              </span>
             </AccordionTrigger>
           </AccordionHeader>
-          <AccordionPanel {...stylex.props(styles.faqPanel)}>{faq.answer}</AccordionPanel>
+          <AccordionPanel {...stylex.props(styles.faqPanel)}>
+            <div {...stylex.props(styles.faqAnswer)}>{faq.answer}</div>
+          </AccordionPanel>
         </AccordionItem>
       ))}
     </Accordion>

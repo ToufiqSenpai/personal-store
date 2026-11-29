@@ -1,10 +1,10 @@
+import { Button } from '@ui-sdk/react/button'
 import * as stylex from '@stylexjs/stylex'
 import { createFileRoute } from '@tanstack/react-router'
 import {
   description,
   faqs,
   products,
-  registrationNote,
   title,
   trust,
   whatsappMessage,
@@ -36,13 +36,13 @@ export const Route = createFileRoute('/_frontend/sr12')({
       { property: 'og:description', content: description },
       { property: 'og:url', content: canonical },
       { property: 'og:image', content: socialImage },
-      { property: 'og:image:alt', content: 'SR12 — Skincare Herbal dari Pesisir Selatan' },
+      { property: 'og:image:alt', content: 'SR12 — Skincare Herbal untuk Perawatan Kulit' },
       { name: 'twitter:card', content: 'summary_large_image' },
       { name: 'twitter:title', content: title },
       { name: 'twitter:description', content: description },
       { name: 'twitter:url', content: canonical },
       { name: 'twitter:image', content: socialImage },
-      { name: 'twitter:image:alt', content: 'SR12 — Skincare Herbal dari Pesisir Selatan' },
+      { name: 'twitter:image:alt', content: 'SR12 — Skincare Herbal untuk Perawatan Kulit' },
     ],
     links: [
       { rel: 'canonical', href: canonical },
@@ -60,7 +60,7 @@ export const Route = createFileRoute('/_frontend/sr12')({
               '@type': 'Product',
               name: product.name,
               brand: { '@type': 'Brand', name: 'SR12' },
-              identifier: product.permit,
+              identifier: product.permit ?? undefined,
             })),
             {
               '@type': 'FAQPage',
@@ -93,44 +93,46 @@ function SR12Page() {
         Langsung ke konten
       </a>
       <main id="sr12-main" tabIndex={-1}>
-        <section aria-labelledby="sr12-title" {...stylex.props(styles.container)}>
+        <section aria-labelledby="sr12-title" {...stylex.props(styles.container, styles.heroSection)}>
           <header {...stylex.props(styles.header)}>
             <div {...stylex.props(styles.brandLockup)}>
               <img
                 src="/sr12-assets/logo.png"
-                alt="SR12 Skin Care"
-                width={72}
-                height={72}
+                alt="SR12"
+                width={96}
+                height={39}
                 {...stylex.props(styles.logo)}
               />
-              <span {...stylex.props(styles.eyebrow)}>Kenali. Pilih. Tanyakan.</span>
             </div>
             <nav aria-label="Navigasi SR12" {...stylex.props(styles.navigation)}>
-              <a href="#produk" {...stylex.props(styles.link)}>
+              <a href="#produk" {...stylex.props(styles.link, styles.navLink)}>
                 Produk
               </a>
-              <a href="#legalitas" {...stylex.props(styles.link)}>
+              <a href="#legalitas" {...stylex.props(styles.link, styles.navLink)}>
                 Legalitas
               </a>
-              <a href="#cara-order" {...stylex.props(styles.link)}>
+              <a href="#cara-order" {...stylex.props(styles.link, styles.navLink)}>
                 Cara order
               </a>
             </nav>
           </header>
           <div {...stylex.props(styles.hero)}>
             <div>
-              <p {...stylex.props(styles.eyebrow)}>Mengenal skincare herbal SR12</p>
+              <p {...stylex.props(styles.eyebrow)}>MITRA RESMI SR12</p>
               <h1 id="sr12-title" {...stylex.props(styles.h1)}>
-                SR12 — Skincare Herbal dari Pesisir Selatan
+                Skincare &amp; Herbal untuk Kesehatan dan Kecantikan
               </h1>
               <p {...stylex.props(styles.paragraph, styles.subhead)}>
-                SR12 itu apa? Brand skincare herbal yang didirikan perantau dari Pesisir Selatan.
-                Kenali pilihan produk dan info legalitasnya sebelum memesan.
+                Solusi perawatan wajah, tubuh, dan kesehatan keluarga berbahan dasar alami. Sudah
+                terdaftar BPOM dan bersertifikat Halal untuk pemakaian harian yang aman.
               </p>
               <div {...stylex.props(styles.actions)}>
-                <a href={whatsappUrl} {...stylex.props(styles.button)}>
-                  Chat via WhatsApp <Arrow />
-                </a>
+                <Button
+                  render={<a href={whatsappUrl} />}
+                  {...stylex.props(styles.button)}
+                >
+                  Konsultasi Gratis via WhatsApp <Arrow />
+                </Button>
                 <a href="#produk" {...stylex.props(styles.link)}>
                   Lihat produk
                 </a>
@@ -138,17 +140,12 @@ function SR12Page() {
             </div>
             <figure {...stylex.props(styles.heroArt)}>
               <img
-                src="/sr12-assets/logo.png"
-                alt="Logo SR12"
-                width={144}
-                height={144}
-                {...stylex.props(styles.heroLogo)}
+                src="/sr12-assets/hero-products.png"
+                alt="Rangkaian produk SR12"
+                width={1372}
+                height={970}
+                {...stylex.props(styles.heroImage)}
               />
-              <figcaption {...stylex.props(styles.artCaption)}>
-                Kenali pilihannya.
-                <br />
-                Mulai percakapan.
-              </figcaption>
             </figure>
           </div>
         </section>
@@ -159,19 +156,26 @@ function SR12Page() {
           {...stylex.props(styles.trustBand)}
         >
           <div {...stylex.props(styles.container, styles.section)}>
-            <p {...stylex.props(styles.eyebrow)}>Baca sumbernya, kenali konteksnya</p>
+            <p {...stylex.props(styles.eyebrow)}>Legalitas &amp; transparansi</p>
             <h2 id="legalitas-title" {...stylex.props(styles.h2)}>
-              Legalitas dan kepercayaan SR12
+              Terdaftar Resmi, Aman Digunakan Setiap Hari
             </h2>
             <div {...stylex.props(styles.trustGrid)}>
               {trust.map((item) => (
-                <div key={item.label}>
+                <article key={item.label} {...stylex.props(styles.trustItem)}>
+                  <img
+                    src={item.image}
+                    alt={item.label}
+                    width={64}
+                    height={64}
+                    {...stylex.props(styles.trustLogo)}
+                  />
                   <p {...stylex.props(styles.trustLabel)}>{item.label}</p>
-                  <p {...stylex.props(styles.note)}>{item.text}</p>
+                  <p {...stylex.props(styles.trustText)}>{item.text}</p>
                   <a href={item.url} {...stylex.props(styles.link, styles.source)}>
                     {item.source} <Arrow />
                   </a>
-                </div>
+                </article>
               ))}
             </div>
           </div>
@@ -189,11 +193,6 @@ function SR12Page() {
                 Pilihan produk SR12
               </h2>
             </div>
-            <p {...stylex.props(styles.note)}>
-              Harga SR12? Tanyakan melalui WhatsApp.
-              <br />
-              Info per produk, tanpa menebak harga atau stok.
-            </p>
           </div>
           <div {...stylex.props(styles.grid)}>
             {products.map((product) => (
@@ -202,51 +201,19 @@ function SR12Page() {
                 aria-labelledby={`${product.id}-title`}
                 {...stylex.props(styles.card)}
               >
-                <figure {...stylex.props(styles.productArt)}>
+                <figure {...stylex.props(styles.cardArt)}>
                   <img
-                    src="/sr12-assets/logo.png"
+                    src={product.image}
                     alt=""
                     loading="lazy"
-                    width={64}
-                    height={64}
-                    {...stylex.props(styles.productLogo)}
+                    width={1200}
+                    height={1200}
+                    {...stylex.props(styles.cardImage)}
                   />
-                  <figcaption {...stylex.props(styles.productCaption)}>
-                    Logo SR12
-                    <br />
-                    Foto produk belum tersedia
-                  </figcaption>
                 </figure>
-                <p {...stylex.props(styles.eyebrow)}>{product.category}</p>
-                <h3 id={`${product.id}-title`} {...stylex.props(styles.h3)}>
+                <h3 id={`${product.id}-title`} {...stylex.props(styles.h3, styles.cardTitle)}>
                   {product.name}
                 </h3>
-                <p {...stylex.props(styles.paragraph)}>{product.summary}</p>
-                <p {...stylex.props(styles.benefitsTitle)}>Perawatan &amp; manfaat</p>
-                <ul {...stylex.props(styles.benefits)}>
-                  {product.benefits.map((benefit) => (
-                    <li key={benefit}>{benefit}</li>
-                  ))}
-                </ul>
-                <p {...stylex.props(styles.note)}>Hasil dapat berbeda pada setiap orang.</p>
-                <p {...stylex.props(styles.proof)}>
-                  Nomor izin edar: {product.permit} · Sertifikat halal: {product.halal}
-                </p>
-                <p {...stylex.props(styles.note)}>{registrationNote}</p>
-                <p {...stylex.props(styles.note)}>{product.verification}</p>
-                <p {...stylex.props(styles.note)}>{product.halalVerification}</p>
-                <a href={product.source} {...stylex.props(styles.link, styles.source)}>
-                  Sumber: lembar fakta produk <Arrow />
-                </a>
-                <div {...stylex.props(styles.cardAction)}>
-                  <a
-                    href={whatsappUrl}
-                    aria-label={`Tanyakan ${product.name} via WhatsApp`}
-                    {...stylex.props(styles.link)}
-                  >
-                    Tanyakan via WhatsApp <Arrow />
-                  </a>
-                </div>
               </article>
             ))}
           </div>
@@ -285,7 +252,7 @@ function SR12Page() {
               <div>
                 <strong>Konfirmasi sebelum pesan</strong>
                 <p {...stylex.props(styles.paragraph)}>
-                  Kami sebagai Reseller membantu memberi info produk dan pemesanan.
+                  Kami sebagai reseller membantu memberi info produk dan pemesanan.
                 </p>
               </div>
             </li>
@@ -321,22 +288,23 @@ function SR12Page() {
                   Ada yang ingin ditanyakan? Chat kami untuk info harga dan memesan.
                 </p>
               </div>
-              <a href={whatsappUrl} {...stylex.props(styles.button, styles.contactButton)}>
+              <Button
+                render={<a href={whatsappUrl} />}
+                {...stylex.props(styles.button, styles.contactButton)}
+              >
                 Tanyakan produk SR12 <Arrow />
-              </a>
+              </Button>
             </div>
-            <p {...stylex.props(styles.contactNote)}>
-              Halaman ini dikelola oleh Reseller individu, bukan situs milik brand SR12. Nomor
-              produk mengacu pada lembar fakta; cocokkan kembali dengan database resmi sebelum
-              memesan.
-            </p>
           </div>
         </section>
       </main>
       <div {...stylex.props(styles.sticky)}>
-        <a href={whatsappUrl} {...stylex.props(styles.button, styles.fullWidth)}>
+        <Button
+          render={<a href={whatsappUrl} />}
+          {...stylex.props(styles.button, styles.fullWidth)}
+        >
           Chat kami via WhatsApp <Arrow />
-        </a>
+        </Button>
       </div>
     </SR12Theme>
   )
