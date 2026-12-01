@@ -7,7 +7,6 @@ import {
   products,
   title,
   trust,
-  whatsappMessage,
   whatsappUrl,
 } from './sr12/-content'
 import { DevStyleX } from './sr12/-dev-stylex'
@@ -133,10 +132,10 @@ export function SR12Page() {
               </p>
               <div {...stylex.props(styles.actions)}>
                 <Button
-                  render={<a href={whatsappUrl} aria-label="Konsultasi Gratis via WhatsApp" />}
+                  render={<a href={whatsappUrl} aria-label="Konsultasi via WhatsApp" />}
                   {...stylex.props(styles.button)}
                 >
-                  Konsultasi Gratis via WhatsApp <Arrow />
+                  Konsultasi via WhatsApp <Arrow />
                 </Button>
                 <a href="#produk" {...stylex.props(styles.link)}>
                   Lihat produk
@@ -262,12 +261,6 @@ export function SR12Page() {
               </div>
             </li>
           </ol>
-          <blockquote {...stylex.props(styles.message)}>{whatsappMessage}</blockquote>
-          <div {...stylex.props(styles.actions)}>
-            <a href={whatsappUrl} {...stylex.props(styles.link)}>
-              Mulai chat dengan pesan ini <Arrow />
-            </a>
-          </div>
         </section>
 
         <section

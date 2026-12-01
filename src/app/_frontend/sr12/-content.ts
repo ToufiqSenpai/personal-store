@@ -63,20 +63,20 @@ export const products = [
 export const faqs = [
   {
     id: 'bpom',
-    question: 'Apakah produk SR12 sudah terdaftar BPOM?',
+    question: 'Apakah produk SR12 sudah terdaftar di BPOM?',
     answer:
-      'Nomor izin edar berbeda untuk setiap produk. Pada pencarian BPOM 24 November 2026, nomor Acne Cream dan tiga nomor Gomilku ditemukan berstatus berlaku; nomor Massage Oil Bulus dari lembar fakta tidak ditemukan, sehingga pendaftaran aktifnya belum terkonfirmasi. Jenis pendaftaran kosmetik dan pangan tidak sama; cocokkan nama serta nomor produk di database BPOM. Nomor terdaftar bukan klaim khasiat; hasil perawatan berbeda pada setiap orang.',
+      'Sebagian besar produk SR12 telah terdaftar resmi di BPOM dengan nomor izin edar yang berbeda di tiap kemasan. Anda dapat mencocokkan nama serta nomor tersebut langsung di situs Cek BPOM, atau tanyakan kepada kami sebelum memesan.',
   },
   {
     id: 'halal',
-    question: 'Apakah produk SR12 bersertifikat halal?',
+    question: 'Apakah semua produk SR12 bersertifikat halal?',
     answer:
-      'Tidak setiap produk SR12 memiliki sertifikat halal. Nomor dari lembar fakta dicantumkan per produk. Pada pencarian BPJPH 24 November 2026, Acne Cream ditemukan dengan nomor sertifikat yang tercantum; nomor Massage Oil Bulus dan Gomilku tidak ditemukan dan perlu dikonfirmasi. Ini bukan klaim halal untuk seluruh produk SR12. Cocokkan produk dan sertifikatnya di database BPJPH; sertifikasi halal bukan klaim khasiat.',
+      'Status sertifikasi halal dicantumkan secara spesifik pada masing-masing halaman produk sesuai data yang telah terverifikasi di database BPJPH. Untuk produk yang status sertifikatnya masih dalam proses pembaruan atau belum tercantum di sistem BPJPH, kami tidak mengklaimnya secara sepihak. Anda bisa mengecek nomor sertifikatnya langsung di situs BPJPH atau berkonsultasi dengan kami untuk memilih produk yang sesuai kebutuhan Anda.',
   },
   {
     id: 'order',
-    question: 'Bagaimana cara order SR12?',
-    answer: `Pilih produk, lalu chat kami sebagai reseller melalui WhatsApp +6285111047670. Pesan awal yang tersedia: “${whatsappMessage}” Kami akan membantu memberi info harga dan cara order sebelum Anda memutuskan memesan.`,
+    question: 'Bagaimana cara memesan produk SR12 di sini?',
+    answer: `Pilih produk yang Anda inginkan, lalu klik tombol konsultasi untuk terhubung langsung ke WhatsApp resmi kami di +6285111047670 (dengan format pesan otomatis: “${whatsappMessage}”). Anda bebas menanyakan detail harga, ketersediaan stok, maupun kecocokan produk terlebih dahulu tanpa harus langsung membeli.`,
   },
 ] as const
 

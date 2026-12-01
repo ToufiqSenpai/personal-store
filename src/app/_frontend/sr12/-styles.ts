@@ -235,13 +235,6 @@ export const styles = stylex.create({
     fontFamily: tokens['--sr12-text-heading'],
     fontSize: 20,
   },
-  message: {
-    margin: 0,
-    borderInlineStart: `2px solid ${tokens['--sr12-color-brand']}`,
-    paddingInlineStart: 20,
-    color: tokens['--sr12-color-muted'],
-    fontStyle: 'italic',
-  },
   faqGrid: {
     display: 'grid',
     alignItems: 'start',
