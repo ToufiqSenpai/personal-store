@@ -1,4 +1,5 @@
-FROM oven/bun:1.4-alpine AS base
+# Pin the Bun version: payload's CLI uses tsx, which breaks on Bun 1.4.5.
+FROM oven/bun:1.4.4-alpine AS base
 WORKDIR /app
 
 FROM base AS deps

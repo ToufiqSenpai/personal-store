@@ -46,33 +46,6 @@ jobs:
           DATABASE_URL: postgresql://ci:ci@127.0.0.1:5432/ci
           PAYLOAD_SECRET: ci-placeholder-secret
 
-  migrate:
-    name: Apply Payload migrations
-    needs: verify
-    if: github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: '1.4.4'
-
-      - uses: actions/cache@v4
-        with:
-          path: ~/.bun/install/cache
-          key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}
-          restore-keys: ${{ runner.os }}-bun-
-
-      - name: Install dependencies
-        run: bun install --frozen-lockfile
-
-      - name: Migrate
-        run: bun run migrate
-        env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
-          PAYLOAD_SECRET: ${{ secrets.PAYLOAD_SECRET }}
-
   build-and-push:
     name: Build and push image
     needs: verify
@@ -108,7 +81,7 @@ jobs:
 
   deploy:
     name: Deploy to VPS
-    needs: [migrate, build-and-push]
+    needs: build-and-push
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment: production

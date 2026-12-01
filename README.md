@@ -71,11 +71,12 @@ See the [Collections](https://payloadcms.com/docs/configuration/collections) doc
 Pushes to `main` run `.github/workflows/ci-cd.yml`:
 
 1. `verify`: lint, typecheck, build.
-2. `migrate`: runs `bun run migrate` against Neon.
-3. `build-and-push`: builds the Docker image and pushes it to `ghcr.io/<owner>/<repo>`.
-4. `deploy`: SSHs into the VPS, pulls the new image, and restarts the compose stack.
+2. `build-and-push`: builds the Docker image and pushes it to `ghcr.io/<owner>/<repo>`.
+3. `deploy`: SSHs into the VPS, pulls the new image, and restarts the compose stack.
 
-Required GitHub secrets: `DATABASE_URL`, `PAYLOAD_SECRET`, `GHCR_USERNAME`, `GHCR_TOKEN` (PAT with `read:packages`, `write:packages`), `SSH_HOST` (Tailscale IP or MagicDNS name of the VM), `SSH_USER`, `SSH_PASSWORD`, `DEPLOY_PATH`, `TS_OAUTH_CLIENT_ID`, `TS_OAUTH_SECRET`. Add a `production` environment if you want an approval gate before deploy.
+Migrations are intentionally **not** run in CI: Payload prompts interactively when a database was previously pushed in dev mode, and force-accepting can drop tables. Run `bun run migrate` manually from your local checkout against Neon (answer the prompt deliberately) once, and after every migration-generating change. The production image does not include the migration files, so do not try to run it inside the `payload` container.
+
+Required GitHub secrets: `GHCR_USERNAME`, `GHCR_TOKEN` (PAT with `read:packages`, `write:packages`), `SSH_HOST` (Tailscale IP or MagicDNS name of the VM), `SSH_USER`, `SSH_PASSWORD`, `DEPLOY_PATH`, `TS_OAUTH_CLIENT_ID`, `TS_OAUTH_SECRET`. Add a `production` environment if you want an approval gate before deploy.
 
 The deploy job joins the tailnet as an ephemeral node via `tailscale/github-action@v4`. Create a Tailscale OAuth client with scopes **Devices: Core Write** and **Keys: Auth Keys Write**, tagged `tag:ci`, and add a tailnet ACL grant allowing `tag:ci` to reach the VM on port 22. Password authentication must be enabled in the VM's `sshd_config`.
 
