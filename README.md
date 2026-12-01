@@ -84,7 +84,7 @@ On the VPS, create the `DEPLOY_PATH` directory and put a filled-in `.env` there 
 
 ### Cloudflare Tunnel
 
-Create a remotely-managed tunnel in Cloudflare Zero Trust → Networks → Tunnels. Copy its token into `TUNNEL_TOKEN`, then add a public hostname that routes to `http://payload:3000` (the Docker service name). Set `SR12_SITE_URL` to that public hostname. For `sr12.mhmtaufiq.my.id`, a URL Rewrite Rule maps the root path `/` to the app's `/sr12` route — tunnel `path` only matches requests and does not rewrite them. The tunnel is the only public entrypoint; port 3000 is bound to `127.0.0.1` only.
+Create a remotely-managed tunnel in Cloudflare Zero Trust → Networks → Tunnels. Copy its token into `TUNNEL_TOKEN`, then add a public hostname that routes to `http://payload:3000` (the Docker service name). Set `SR12_SITE_URL` to that public hostname. For `sr12.mhmtaufiq.my.id`, the app's root route renders the same SR12 page as `/sr12`. Do not add a tunnel `path` or an edge URL rewrite for `/`: those only change matching/SSR and leave the browser URL at `/`, which causes a hydration mismatch and a visible flash on reload. The tunnel is the only public entrypoint; port 3000 is bound to `127.0.0.1` only.
 
 Consider protecting `/admin/*` and `/api/mastra/*` with a Cloudflare Access application — `/api/mastra` exposes the agent API and is not authenticated by the app itself.
 
