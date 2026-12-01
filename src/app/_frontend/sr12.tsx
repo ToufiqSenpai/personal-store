@@ -23,9 +23,7 @@ if (!['http:', 'https:'].includes(siteUrl.protocol))
 const canonical = siteUrl.origin
 const socialImage = `${canonical}/og/sr12.png`
 
-export const Route = createFileRoute('/_frontend/sr12')({
-  component: SR12Page,
-  head: () => ({
+export const sr12Head = () => ({
     meta: [
       { title },
       { name: 'description', content: description },
@@ -74,7 +72,11 @@ export const Route = createFileRoute('/_frontend/sr12')({
         }).replaceAll('<', String.raw`\u003c`),
       },
     ],
-  }),
+})
+
+export const Route = createFileRoute('/_frontend/sr12')({
+  component: SR12Page,
+  head: sr12Head,
 })
 
 function Arrow() {
@@ -85,7 +87,7 @@ function Arrow() {
   )
 }
 
-function SR12Page() {
+export function SR12Page() {
   return (
     <SR12Theme>
       <DevStyleX />
