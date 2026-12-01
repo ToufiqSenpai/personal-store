@@ -107,15 +107,21 @@ jobs:
             mkdir -p "$DEPLOY_PATH"
             cd "$DEPLOY_PATH"
 
-            # Bootstrap the checkout if this is the first deploy.
+            # Bootstrap the checkout if this is the first deploy. DEPLOY_PATH may
+            # already contain a hand-written .env, so clone into a temp dir first.
             if [ ! -f docker-compose.yml ]; then
-              git clone https://github.com/ToufiqSenpai/personal-store.git .
+              TMP_CLONE=$(mktemp -d)
+              git clone https://github.com/ToufiqSenpai/personal-store.git "$TMP_CLONE"
+              cp -a "$TMP_CLONE"/. .
+              rm -rf "$TMP_CLONE"
             fi
 
             if [ ! -f .env ]; then
               echo "ERROR: $DEPLOY_PATH/.env is missing. Copy .env.example and fill in the values."
               exit 1
             fi
+
+            docker compose config -q
 
             echo "${{ secrets.GHCR_TOKEN }}" | docker login ghcr.io -u "${{ secrets.GHCR_USERNAME }}" --password-stdin
             docker compose pull payload cloudflared
