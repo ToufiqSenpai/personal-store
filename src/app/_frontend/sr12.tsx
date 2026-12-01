@@ -17,7 +17,7 @@ import layerStyles from './sr12/sr12.layers.css?url'
 import { styles } from './sr12/-styles'
 import { SR12Theme } from './sr12/-theme'
 
-const siteUrl = new URL(import.meta.env.SR12_SITE_URL || 'https://sr12.mhmtaufiq.com')
+const siteUrl = new URL(import.meta.env.SR12_SITE_URL || 'https://sr12.mhmtaufiq.my.id')
 if (!['http:', 'https:'].includes(siteUrl.protocol))
   throw new Error('SR12_SITE_URL must use HTTP or HTTPS')
 const canonical = siteUrl.origin

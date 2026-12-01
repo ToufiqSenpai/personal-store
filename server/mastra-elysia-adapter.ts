@@ -153,7 +153,10 @@ export class MastraElysiaServer extends MastraServer<Elysia, ElysiaContext, Elys
     // registered explicitly; the base init() only mounts the built-in routes.
     const remaining = await this.registerSchemaApiRoutes()
     for (const route of remaining) {
-      await this.registerRoute(this.app, { responseType: 'json', ...route } as unknown as ServerRoute, { prefix: '' })
+      // Hono-style custom routes use a different handler signature than ServerRoute;
+      // this adapter only consumes their metadata and calls the handler with one context.
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+      await this.registerRoute(this.app, { ...route, responseType: 'json' } as unknown as ServerRoute, { prefix: '' })
     }
   }
 

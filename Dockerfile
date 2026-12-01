@@ -8,7 +8,10 @@ RUN bun install --frozen-lockfile
 FROM base AS builder
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-RUN bun run build
+# buildConfig reads these at import time; no real DB connection is made here.
+RUN DATABASE_URL=postgresql://build:build@localhost:5432/build \
+    PAYLOAD_SECRET=build-placeholder \
+    bun run build
 
 FROM base AS runner
 ENV NODE_ENV=production
@@ -21,6 +24,8 @@ COPY --from=builder --chown=payload:nodejs /app/package.json ./package.json
 COPY --from=builder --chown=payload:nodejs /app/node_modules ./node_modules
 COPY --from=builder --chown=payload:nodejs /app/dist ./dist
 COPY --from=builder --chown=payload:nodejs /app/server ./server
+# server/index.ts imports src/mastra at runtime (Elysia mounts /api/mastra).
+COPY --from=builder --chown=payload:nodejs /app/src/mastra ./src/mastra
 
 USER payload
 

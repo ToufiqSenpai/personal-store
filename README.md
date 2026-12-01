@@ -4,7 +4,7 @@ This TanStack Start template comes configured with the bare minimum to get start
 
 ## Quick start
 
-This template can be deployed directly from our Cloud hosting and it will setup MongoDB and cloud S3 object storage for media.
+This app uses PostgreSQL (Neon) for both Payload and Mastra storage, and Cloudflare R2 for media uploads. In production it is served through a Cloudflare Tunnel.
 
 ## Quick Start - local setup
 
@@ -17,7 +17,7 @@ After you click the `Deploy` button above, you'll want to have standalone copy o
 ### Development
 
 1. First [clone the repo](#clone) if you have not done so already
-2. `cd my-project && cp .env.example .env` to copy the example environment variables. You'll need to add the `DATABASE_URL` from your Cloud project to your `.env` if you want to use S3 storage and the MongoDB database that was created for you.
+2. `cd my-project && cp .env.example .env` and fill in the values: `DATABASE_URL` from Neon, `PAYLOAD_SECRET`, and the `R2_*` variables for media storage.
 
 3. `bun install && bun run dev` to install dependencies and start the dev server
 4. open `http://localhost:3000` to open the app in your browser
@@ -26,12 +26,7 @@ That's it! Changes made in `./src` will be reflected in your app. Follow the on-
 
 #### Docker (Optional)
 
-If you prefer to use Docker for local development instead of a local MongoDB instance, the provided docker-compose.yml file can be used.
-
-To do so, follow these steps:
-
-- Modify the `DATABASE_URL` in your `.env` file to `mongodb://mongo/<dbname>`
-- Run `docker-compose up` to start the database, optionally pass `-d` to run in the background.
+`docker compose up -d` builds and runs the production image locally. The app is reachable at `http://localhost:3000`; Cloudflare Tunnel is only needed on the server.
 
 ## Production
 
@@ -47,7 +42,7 @@ Mastra is mounted on the same Elysia server at `/api/mastra` through a custom v2
 
 The studio script points Studio at `localhost:3000` with API prefix `/api/mastra`. If you change the app port, pass matching `--server-port` / `--server-api-prefix` flags to `mastra studio`.
 
-Mastra currently uses in-memory storage (fine for local development). Configure a persistent adapter such as `@mastra/pg` before deploying.
+Mastra uses `@mastra/pg` with the `mastra` schema in the same Neon database as Payload.
 
 ## How it works
 
@@ -69,13 +64,28 @@ See the [Collections](https://payloadcms.com/docs/configuration/collections) doc
 
 ### Docker
 
-Alternatively, you can use [Docker](https://www.docker.com) to spin up this template locally. To do so, follow these steps:
+`docker compose up -d` builds and runs the app from the Dockerfile. Set `DATABASE_URL`, `PAYLOAD_SECRET`, and the `R2_*` variables in `.env` first. The compose file also runs `cloudflared`; set `TUNNEL_TOKEN` on the server (locally you can leave it empty and just run `bun run dev`).
 
-1. Follow [steps 1 and 2 from above](#development), the docker-compose file will automatically use the `.env` file in your project root
-1. Next run `docker-compose up`
-1. Follow [steps 4 and 5 from above](#development) to login and create your first admin user
+## CI/CD and deployment
 
-That's it! The Docker instance will help you get up and running quickly while also standardizing the development environment across your teams.
+Pushes to `main` run `.github/workflows/ci-cd.yml`:
+
+1. `verify`: lint, typecheck, build.
+2. `migrate`: runs `bun run migrate` against Neon.
+3. `build-and-push`: builds the Docker image and pushes it to `ghcr.io/<owner>/<repo>`.
+4. `deploy`: SSHs into the VPS, pulls the new image, and restarts the compose stack.
+
+Required GitHub secrets: `DATABASE_URL`, `PAYLOAD_SECRET`, `GHCR_USERNAME`, `GHCR_TOKEN` (PAT with `read:packages`, `write:packages`), `SSH_HOST` (Tailscale IP or MagicDNS name of the VM), `SSH_USER`, `SSH_PASSWORD`, `DEPLOY_PATH`, `TS_OAUTH_CLIENT_ID`, `TS_OAUTH_SECRET`. Add a `production` environment if you want an approval gate before deploy.
+
+The deploy job joins the tailnet as an ephemeral node via `tailscale/github-action@v4`. Create a Tailscale OAuth client with scopes **Devices: Core Write** and **Keys: Auth Keys Write**, tagged `tag:ci`, and add a tailnet ACL grant allowing `tag:ci` to reach the VM on port 22. Password authentication must be enabled in the VM's `sshd_config`.
+
+On the VPS, clone this repo, copy `.env.example` to `.env`, fill in the runtime values (including `TUNNEL_TOKEN`), and run `docker compose up -d` once manually. Afterwards the workflow handles updates.
+
+### Cloudflare Tunnel
+
+Create a remotely-managed tunnel in Cloudflare Zero Trust → Networks → Tunnels. Copy its token into `TUNNEL_TOKEN`, then add a public hostname that routes to `http://payload:3000` (the Docker service name). Set `SR12_SITE_URL` to that public hostname. For `sr12.mhmtaufiq.my.id`, a URL Rewrite Rule maps the root path `/` to the app's `/sr12` route — tunnel `path` only matches requests and does not rewrite them. The tunnel is the only public entrypoint; port 3000 is bound to `127.0.0.1` only.
+
+Consider protecting `/admin/*` and `/api/mastra/*` with a Cloudflare Access application — `/api/mastra` exposes the agent API and is not authenticated by the app itself.
 
 ## Questions
 

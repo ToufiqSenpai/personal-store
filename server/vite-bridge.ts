@@ -15,7 +15,7 @@ export async function callViteMiddleware(
   request: Request,
 ): Promise<Response | undefined> {
   const { req, res } = toReqRes(request)
-  ;(req as any).originalUrl = request.url
+  Object.assign(req, { originalUrl: request.url })
 
   const unhandled = new Promise<undefined>((resolve, reject) => {
     middleware(req, res, (error) => {

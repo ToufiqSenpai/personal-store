@@ -1,6 +1,7 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { mcpPlugin } from '@payloadcms/plugin-mcp'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import { s3Storage } from '@payloadcms/storage-s3'
 import path from 'path'
 import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
@@ -12,6 +13,20 @@ import { Tags } from './collections/Tags'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
+
+// Object key prefix for media uploads. Public URLs become
+// https://cdn.mhmtaufiq.my.id/store/<filename> (R2 custom domains are domain-only,
+// so the path is part of the object key).
+const R2_MEDIA_PREFIX = 'store'
+
+// R2 is optional locally so builds and tests work without Cloudflare credentials.
+const r2Enabled = Boolean(
+  process.env.R2_BUCKET &&
+    process.env.R2_ACCOUNT_ID &&
+    process.env.R2_ACCESS_KEY_ID &&
+    process.env.R2_SECRET_ACCESS_KEY &&
+    process.env.R2_PUBLIC_URL,
+)
 
 export default buildConfig({
   admin: {
@@ -37,4 +52,30 @@ export default buildConfig({
     defaultLocale: 'en',
   },
   plugins: [mcpPlugin({})],
+  storage: [
+    s3Storage({
+      enabled: r2Enabled,
+      bucket: process.env.R2_BUCKET ?? '',
+      config: {
+        endpoint: `https://${process.env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com`,
+        region: 'auto',
+        credentials: {
+          accessKeyId: process.env.R2_ACCESS_KEY_ID ?? '',
+          secretAccessKey: process.env.R2_SECRET_ACCESS_KEY ?? '',
+        },
+      },
+      collections: {
+        media: {
+          prefix: R2_MEDIA_PREFIX,
+          // The S3 API endpoint is not publicly readable, so use the bucket's
+          // public domain for the URLs stored on media documents.
+          generateFileURL: ({ filename, prefix }) => {
+            const base = (process.env.R2_PUBLIC_URL ?? '').replace(/\/$/, '')
+            const key = [R2_MEDIA_PREFIX, prefix, filename].filter(Boolean).join('/')
+            return `${base}/${key}`
+          },
+        },
+      },
+    }),
+  ],
 })

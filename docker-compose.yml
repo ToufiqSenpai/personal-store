@@ -1,43 +1,37 @@
-version: '3'
-
 services:
   payload:
-    image: oven/bun:1.4-alpine
-    ports:
-      - '3000:3000'
-    volumes:
-      - .:/app
-      - node_modules:/app/node_modules
-    working_dir: /app
-    command: sh -c "bun install && bun run dev"
-    depends_on:
-      - mongo
-      # - postgres
+    build: .
+    image: ghcr.io/toufiqsenpai/personal-store:latest
+    restart: unless-stopped
     env_file:
       - .env
-
-  # Ensure your DATABASE_URL uses 'mongo' as the hostname ie. mongodb://mongo/my-db-name
-  mongo:
-    image: mongo:latest
+    environment:
+      # Must override any NODE_ENV in .env so the built app is served, not Vite dev.
+      NODE_ENV: production
     ports:
-      - '27017:27017'
-    command:
-      - --storageEngine=wiredTiger
+      # Local debugging only. The public entrypoint is the Cloudflare Tunnel.
+      - '127.0.0.1:3000:3000'
     volumes:
-      - data:/data/db
-    logging:
-      driver: none
+      # Fallback for local uploads when R2 credentials are not configured.
+      - media:/app/media
+    healthcheck:
+      test:
+        - CMD
+        - bun
+        - -e
+        - "fetch('http://127.0.0.1:3000').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
 
-  # Uncomment the following to use postgres
-  # postgres:
-  #   restart: always
-  #   image: postgres:latest
-  #   volumes:
-  #     - pgdata:/var/lib/postgresql/data
-  #   ports:
-  #     - "5432:5432"
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run --token ${TUNNEL_TOKEN}
+    depends_on:
+      payload:
+        condition: service_healthy
 
 volumes:
-  data:
-  # pgdata:
-  node_modules:
+  media:
