@@ -10,9 +10,11 @@ FROM base AS builder
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 # buildConfig reads these at import time; no real DB connection is made here.
+# --disable-transpile skips Payload's tsx loader, which is incompatible with Bun
+# (there is no `node` binary in this image to fall back to).
 RUN DATABASE_URL=postgresql://build:build@localhost:5432/build \
     PAYLOAD_SECRET=build-placeholder \
-    bun run build
+    bun run build -- --disable-transpile
 
 FROM base AS runner
 ENV NODE_ENV=production
