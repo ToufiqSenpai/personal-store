@@ -103,7 +103,20 @@ jobs:
           password: ${{ secrets.SSH_PASSWORD }}
           script: |
             set -e
-            cd "${{ secrets.DEPLOY_PATH }}"
+            DEPLOY_PATH="${{ secrets.DEPLOY_PATH }}"
+            mkdir -p "$DEPLOY_PATH"
+            cd "$DEPLOY_PATH"
+
+            # Bootstrap the checkout if this is the first deploy.
+            if [ ! -f docker-compose.yml ]; then
+              git clone https://github.com/ToufiqSenpai/personal-store.git .
+            fi
+
+            if [ ! -f .env ]; then
+              echo "ERROR: $DEPLOY_PATH/.env is missing. Copy .env.example and fill in the values."
+              exit 1
+            fi
+
             echo "${{ secrets.GHCR_TOKEN }}" | docker login ghcr.io -u "${{ secrets.GHCR_USERNAME }}" --password-stdin
             docker compose pull payload cloudflared
             docker compose up -d --remove-orphans
