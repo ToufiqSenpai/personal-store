@@ -15,6 +15,7 @@ import { cors } from '@elysia/cors'
 import { Elysia } from 'elysia'
 
 import { mastra } from '../src/mastra/index.ts'
+import { getPublicHost, shouldBlockAdmin } from './admin-guard.ts'
 import { MastraElysiaServer } from './mastra-elysia-adapter.ts'
 
 const PORT = Number(process.env.PORT ?? 3000)
@@ -97,6 +98,25 @@ if (isDev) {
   }
 }
 
+// --- Hide the admin from the public tunnel; reach it over Tailscale/localhost.
+const publicHost = getPublicHost(process.env.SR12_SITE_URL)
+
+const handleRequest = (ctx: Ctx): Response | Promise<Response> => {
+  if (
+    shouldBlockAdmin({
+      pathname: ctx.path,
+      hasCloudflareHeaders:
+        ctx.request.headers.has('cf-connecting-ip') || ctx.request.headers.has('cf-ray'),
+      host: ctx.request.headers.get('host'),
+      publicHost,
+    })
+  ) {
+    return new Response('Not found', { status: 404 })
+  }
+
+  return handleApp(ctx)
+}
+
 // --- One Elysia instance for the app and Mastra.
 const isLocalOrigin = (request: Request): boolean => {
   const origin = request.headers.get('origin')
@@ -113,8 +133,8 @@ const app = new Elysia()
       preflight: true,
     }),
   )
-  .all('/', { parse: 'none' }, (ctx) => handleApp(ctx))
-  .all('/*', { parse: 'none' }, (ctx) => handleApp(ctx))
+  .all('/', { parse: 'none' }, (ctx) => handleRequest(ctx))
+  .all('/*', { parse: 'none' }, (ctx) => handleRequest(ctx))
 
 const mastraServer = new MastraElysiaServer({ app, mastra, prefix: '/api/mastra' })
 await mastraServer.init()
