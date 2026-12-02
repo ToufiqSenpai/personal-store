@@ -99,7 +99,7 @@ export function SR12Page() {
   return (
     <SR12Theme>
       <DevStyleX />
-      <a href="#sr12-main" {...stylex.props(styles.link, styles.skip)}>
+      <a href="#sr12-title" {...stylex.props(styles.link, styles.skip)}>
         Langsung ke konten
       </a>
       <header {...stylex.props(styles.container, styles.header)}>
@@ -133,12 +133,12 @@ export function SR12Page() {
           </ul>
         </nav>
       </header>
-      <main id="sr12-main" tabIndex={-1}>
+      <main id="sr12-main">
         <section {...stylex.props(styles.container, styles.heroSection)}>
           <div {...stylex.props(styles.hero)}>
             <div>
               <p {...stylex.props(styles.eyebrow)}>MITRA RESMI SR12</p>
-              <h1 id="sr12-title" {...stylex.props(styles.h1)}>
+              <h1 id="sr12-title" tabIndex={-1} {...stylex.props(styles.h1)}>
                 Skincare &amp; Herbal untuk Kesehatan dan Kecantikan
               </h1>
               <p {...stylex.props(styles.paragraph, styles.subhead)}>
@@ -147,14 +147,14 @@ export function SR12Page() {
               </p>
               <div {...stylex.props(styles.actions)}>
                 <Button render={<a href={whatsappUrl} />} {...stylex.props(styles.button)}>
-                  Konsultasi via WhatsApp <Arrow />
+                  Chat kami via WhatsApp <Arrow />
                 </Button>
                 <a href="#produk" {...stylex.props(styles.link)}>
                   Lihat produk
                 </a>
               </div>
             </div>
-            <figure {...stylex.props(styles.heroArt)}>
+            <div {...stylex.props(styles.heroArt)}>
               <img
                 src="/sr12-assets/hero-products-1372.avif"
                 srcSet="/sr12-assets/hero-products-640.avif 640w, /sr12-assets/hero-products-960.avif 960w, /sr12-assets/hero-products-1372.avif 1372w"
@@ -166,7 +166,7 @@ export function SR12Page() {
                 height={970}
                 {...stylex.props(styles.heroImage)}
               />
-            </figure>
+            </div>
           </div>
         </section>
 
@@ -222,7 +222,7 @@ export function SR12Page() {
             {products.map((product) => (
               <li key={product.id}>
                 <article aria-labelledby={`${product.id}-title`} {...stylex.props(styles.card)}>
-                  <figure {...stylex.props(styles.cardArt)}>
+                  <div {...stylex.props(styles.cardArt)}>
                     <img
                       src={product.image}
                       srcSet={product.imageSrcSet}
@@ -234,7 +234,7 @@ export function SR12Page() {
                       height={product.imageHeight}
                       {...stylex.props(styles.cardImage)}
                     />
-                  </figure>
+                  </div>
                   <h3 id={`${product.id}-title`} {...stylex.props(styles.h3, styles.cardTitle)}>
                     {product.name}
                   </h3>
@@ -292,26 +292,6 @@ export function SR12Page() {
           <SR12FAQ />
         </section>
 
-        <section id="kontak" {...stylex.props(styles.contactBand)}>
-          <div {...stylex.props(styles.container, styles.section)}>
-            <div {...stylex.props(styles.contactInner)}>
-              <div>
-                <h2 id="contact-title" {...stylex.props(styles.h2, styles.contactHeading)}>
-                  Chat kami via WhatsApp
-                </h2>
-                <p {...stylex.props(styles.paragraph)}>
-                  Ada yang ingin ditanyakan? Chat kami untuk info harga dan memesan.
-                </p>
-              </div>
-              <Button
-                render={<a href={whatsappUrl} />}
-                {...stylex.props(styles.button, styles.contactButton)}
-              >
-                Tanyakan produk SR12 <Arrow />
-              </Button>
-            </div>
-          </div>
-        </section>
         <div {...stylex.props(styles.sticky)}>
           <Button
             render={<a href={whatsappUrl} />}
@@ -321,6 +301,26 @@ export function SR12Page() {
           </Button>
         </div>
       </main>
+      <footer id="kontak" {...stylex.props(styles.contactBand)}>
+        <div {...stylex.props(styles.container, styles.section)}>
+          <div {...stylex.props(styles.contactInner)}>
+            <div>
+              <h2 id="contact-title" {...stylex.props(styles.h2, styles.contactHeading)}>
+                Chat kami via WhatsApp
+              </h2>
+              <p {...stylex.props(styles.paragraph)}>
+                Ada yang ingin ditanyakan? Chat kami untuk info harga dan memesan.
+              </p>
+            </div>
+            <Button
+              render={<a href={whatsappUrl} />}
+              {...stylex.props(styles.button, styles.contactButton)}
+            >
+              Chat kami via WhatsApp <Arrow />
+            </Button>
+          </div>
+        </div>
+      </footer>
     </SR12Theme>
   )
 }

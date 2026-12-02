@@ -56,7 +56,10 @@ export const styles = stylex.create({
     textUnderlineOffset: 4,
     cursor: 'pointer',
     opacity: { default: 1, ':hover': 0.75, ':focus': 1 },
-    outlineColor: tokens['--sr12-color-brand'],
+    outlineColor: {
+      default: tokens['--sr12-color-brand'],
+      '@media (forced-colors: active)': 'Highlight',
+    },
     outlineWidth: 2,
     outlineOffset: 4,
     outlineStyle: { default: 'none', ':focus-visible': 'solid' },
@@ -139,7 +142,10 @@ export const styles = stylex.create({
     textAlign: 'center',
     cursor: 'pointer',
     opacity: { default: 1, ':hover': 0.88, ':focus': 1 },
-    outlineColor: tokens['--sr12-color-brand'],
+    outlineColor: {
+      default: tokens['--sr12-color-brand'],
+      '@media (forced-colors: active)': 'Highlight',
+    },
     outlineWidth: 3,
     outlineOffset: 4,
     outlineStyle: { default: 'none', ':focus-visible': 'solid' },
@@ -218,7 +224,12 @@ export const styles = stylex.create({
     flexDirection: 'column',
     minWidth: 0,
     overflow: 'hidden',
-    border: `1px solid ${tokens['--sr12-color-border']}`,
+    borderWidth: 1,
+    borderStyle: 'solid',
+    borderColor: {
+      default: tokens['--sr12-color-border'],
+      '@media (forced-colors: active)': 'CanvasText',
+    },
     borderRadius: tokens['--sr12-radius-card'],
     backgroundColor: tokens['--sr12-color-card'],
     boxShadow: tokens['--sr12-shadow-card'],
@@ -253,6 +264,7 @@ export const styles = stylex.create({
     borderColor: {
       default: tokens['--sr12-color-border'],
       ':is([data-open])': tokens['--sr12-color-brand'],
+      '@media (forced-colors: active)': 'CanvasText',
     },
     borderRadius: tokens['--sr12-radius-card'],
     backgroundColor: tokens['--sr12-color-card'],
@@ -287,7 +299,10 @@ export const styles = stylex.create({
     lineHeight: 'inherit',
     textAlign: 'start',
     cursor: 'pointer',
-    outlineColor: tokens['--sr12-color-brand'],
+    outlineColor: {
+      default: tokens['--sr12-color-brand'],
+      '@media (forced-colors: active)': 'Highlight',
+    },
     outlineWidth: 2,
     outlineOffset: -3,
     outlineStyle: { default: 'none', ':focus-visible': 'solid' },
@@ -356,7 +371,10 @@ export const styles = stylex.create({
     color: tokens['--sr12-color-brand'],
     backgroundColor: tokens['--sr12-color-surface'],
     borderColor: tokens['--sr12-color-surface'],
-    outlineColor: tokens['--sr12-color-surface'],
+    outlineColor: {
+      default: tokens['--sr12-color-surface'],
+      '@media (forced-colors: active)': 'Highlight',
+    },
   },
   sticky: {
     display: { default: 'flex', '@media (min-width: 768px)': 'none' },
@@ -373,7 +391,7 @@ export const styles = stylex.create({
   skip: {
     position: 'absolute',
     top: 'calc(8px + env(safe-area-inset-top, 0px))',
-    left: 24,
+    insetInlineStart: 24,
     zIndex: 20,
     transform: { default: 'translateY(-200%)', ':focus': 'translateY(0)' },
     padding: 12,

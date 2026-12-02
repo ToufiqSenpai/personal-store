@@ -55,7 +55,7 @@ const styles = stylex.create({
 
 export function SR12Theme({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <div lang="id" {...stylex.props(theme, styles.root)}>
+    <div {...stylex.props(theme, styles.root)}>
       {children}
     </div>
   )
