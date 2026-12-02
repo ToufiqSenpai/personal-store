@@ -144,14 +144,18 @@ jobs:
             mkdir -p "$DEPLOY_PATH"
             cd "$DEPLOY_PATH"
 
-            # Bootstrap the checkout if this is the first deploy. DEPLOY_PATH may
-            # already contain a hand-written .env, so clone into a temp dir first.
-            if [ ! -f docker-compose.yml ]; then
-              TMP_CLONE=$(mktemp -d)
-              git clone https://github.com/ToufiqSenpai/personal-store.git "$TMP_CLONE"
+            # DEPLOY_PATH may contain a hand-written .env, so use a temp clone
+            # instead of pulling in place. Sync docker-compose.yml on every
+            # deploy so port/service changes reach the VPS; on the first deploy
+            # copy the whole repo. Never overwrite .env or other host files.
+            TMP_CLONE=$(mktemp -d)
+            git clone --depth 1 https://github.com/ToufiqSenpai/personal-store.git "$TMP_CLONE"
+            if [ -f docker-compose.yml ]; then
+              cp "$TMP_CLONE/docker-compose.yml" "$DEPLOY_PATH/docker-compose.yml"
+            else
               cp -a "$TMP_CLONE"/. .
-              rm -rf "$TMP_CLONE"
             fi
+            rm -rf "$TMP_CLONE"
 
             if [ ! -f .env ]; then
               echo "ERROR: $DEPLOY_PATH/.env is missing. Copy .env.example and fill in the values."

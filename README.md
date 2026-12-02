@@ -80,7 +80,7 @@ Required GitHub secrets: `GHCR_USERNAME`, `GHCR_TOKEN` (PAT with `read:packages`
 
 The deploy job joins the tailnet as an ephemeral node via `tailscale/github-action@v4`. Create a Tailscale OAuth client with scopes **Devices: Core Write** and **Keys: Auth Keys Write**, tagged `tag:ci`, and add a tailnet ACL grant allowing `tag:ci` to reach the VM on port 22. Password authentication must be enabled in the VM's `sshd_config`.
 
-On the VPS, create the `DEPLOY_PATH` directory and put a filled-in `.env` there (copy from `.env.example`, including `TUNNEL_TOKEN`). The deploy job clones the repo automatically if `docker-compose.yml` is missing, then pulls the image and starts the stack. If `.env` is missing, the deploy fails with an explicit message.
+On the VPS, create the `DEPLOY_PATH` directory and put a filled-in `.env` there (copy from `.env.example`, including `TUNNEL_TOKEN`). The deploy job clones the repo into a temp dir on the VPS, copies the committed `docker-compose.yml` into `DEPLOY_PATH` on every deploy (so port/service changes reach the server), then pulls the image and starts the stack. An existing `.env` is never overwritten; if it is missing, the deploy fails with an explicit message.
 
 ### Cloudflare Tunnel
 
