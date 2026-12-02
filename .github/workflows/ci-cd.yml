@@ -79,9 +79,43 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
+  migrate:
+    name: Apply database migrations
+    needs: verify
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment: production
+    # Secrets are scoped to the production environment: set DATABASE_URL to the
+    # production Neon branch (the development branch is only for local .env).
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      PAYLOAD_SECRET: ${{ secrets.PAYLOAD_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.4'
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}
+          restore-keys: ${{ runner.os }}-bun-
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Show migration status
+        run: bun run migrate:status
+
+      # Only applies migration files already committed to the repo.
+      - name: Apply pending migrations
+        run: bun run migrate
+
   deploy:
     name: Deploy to VPS
-    needs: build-and-push
+    needs: [build-and-push, migrate]
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment: production

@@ -12,6 +12,7 @@
         "@mastra/server": "^1.85.0",
         "@payloadcms/db-postgres": "4.0.0-beta.10",
         "@payloadcms/graphql": "4.0.0-beta.10",
+        "@payloadcms/plugin-ecommerce": "4.0.0-beta.10",
         "@payloadcms/plugin-mcp": "4.0.0-beta.10",
         "@payloadcms/richtext-lexical": "4.0.0-beta.10",
         "@payloadcms/storage-s3": "4.0.0-beta.10",
@@ -545,6 +546,8 @@
     "@payloadcms/graphql": ["@payloadcms/graphql@4.0.0-beta.10", "", { "dependencies": { "graphql-scalars": "1.22.2", "pluralize": "8.0.0", "ts-essentials": "10.0.3", "tsx": "4.23.15" }, "peerDependencies": { "graphql": "^16.8.1", "payload": "4.0.0-beta.10" }, "bin": { "payload-graphql": "bin.js" } }, "sha512-jgW+sdhk73O0aJG6YMxMBHsRZDr3AL0srFwAMGZvnDJXG9SZMMYJXnbeYdxbgP80upWKW7PrDo6/z5gvQcGNoA=="],
 
     "@payloadcms/plugin-cloud-storage": ["@payloadcms/plugin-cloud-storage@4.0.0-beta.10", "", { "dependencies": { "@payloadcms/ui": "4.0.0-beta.10", "find-node-modules": "^2.1.3", "range-parser": "^1.2.1" }, "peerDependencies": { "payload": "4.0.0-beta.10", "react": "^19.3.1", "react-dom": "^19.3.1" } }, "sha512-Do5l+zUO6hOAbIRl3/qfLgANiys98XJbXRNG2aw5lXARYIk98ohkSu8IsZRd9+j/19pTVpexx+D/oWJcALJQzQ=="],
+
+    "@payloadcms/plugin-ecommerce": ["@payloadcms/plugin-ecommerce@4.0.0-beta.10", "", { "dependencies": { "@payloadcms/translations": "4.0.0-beta.10", "@payloadcms/ui": "4.0.0-beta.10", "qs-esm": "8.0.1" }, "peerDependencies": { "payload": "4.0.0-beta.10", "react": "^19.3.1", "react-dom": "^19.3.1" } }, "sha512-dsrKPIUvuJpoDtGH7xuusD/qs/bQXGyO+pN3T7xvy+Ls9qrvJHsAQnsBa6zPVNmnQ3q8TOlFXMGLMbQVW5b7YQ=="],
 
     "@payloadcms/plugin-mcp": ["@payloadcms/plugin-mcp@4.0.0-beta.10", "", { "dependencies": { "@modelcontextprotocol/server": "2.4.0", "tsx": "4.23.15" }, "peerDependencies": { "@payloadcms/ui": "4.0.0-beta.10", "payload": "4.0.0-beta.10" }, "bin": { "payload-mcp": "./bin.js" } }, "sha512-zxKrwpOsufnnvWjAnIX11AYRKu0Ba+KUOQYzBLNcSkqVemD8kMkUc1+bjLOWPC4hemXQJGINbXYAQXqpDVvewQ=="],
 

@@ -1,5 +1,6 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { mcpPlugin } from '@payloadcms/plugin-mcp'
+import { translations as ecommerceTranslations } from '@payloadcms/plugin-ecommerce/translations/languages/all'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { s3Storage } from '@payloadcms/storage-s3'
 import path from 'path'
@@ -10,6 +11,10 @@ import { Users } from './collections/Users'
 import { Media } from './collections/Media'
 import { Folders } from './collections/Folders'
 import { Tags } from './collections/Tags'
+import { VariantTypes } from './collections/ecommerce/VariantTypes'
+import { VariantOptions } from './collections/ecommerce/VariantOptions'
+import { Variants } from './collections/ecommerce/Variants'
+import { Products } from './collections/ecommerce/Products'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -22,10 +27,10 @@ const R2_MEDIA_PREFIX = 'store'
 // R2 is optional locally so builds and tests work without Cloudflare credentials.
 const r2Enabled = Boolean(
   process.env.R2_BUCKET &&
-    process.env.R2_ACCOUNT_ID &&
-    process.env.R2_ACCESS_KEY_ID &&
-    process.env.R2_SECRET_ACCESS_KEY &&
-    process.env.R2_PUBLIC_URL,
+  process.env.R2_ACCOUNT_ID &&
+  process.env.R2_ACCESS_KEY_ID &&
+  process.env.R2_SECRET_ACCESS_KEY &&
+  process.env.R2_PUBLIC_URL,
 )
 
 export default buildConfig({
@@ -35,8 +40,15 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, Folders, Tags],
+  collections: [Users, Media, Folders, Tags, VariantTypes, VariantOptions, Variants, Products],
   editor: lexicalEditor(),
+  i18n: {
+    translations: {
+      en: {
+        'plugin-ecommerce': ecommerceTranslations.en?.translations['plugin-ecommerce'] ?? {},
+      },
+    },
+  },
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
