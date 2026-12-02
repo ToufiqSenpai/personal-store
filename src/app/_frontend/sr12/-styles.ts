@@ -14,8 +14,10 @@ export const styles = stylex.create({
   heroSection: {
     display: { default: 'block', '@media (min-width: 768px)': 'flex' },
     flexDirection: 'column',
-    height: { default: 'auto', '@media (min-width: 768px)': '100vh' },
-    minHeight: 'min-content',
+    minHeight: {
+      default: 'min-content',
+      '@media (min-width: 768px)': '100dvh',
+    },
   },
   header: {
     display: 'flex',
@@ -40,6 +42,7 @@ export const styles = stylex.create({
     textTransform: 'uppercase',
     margin: 0,
   },
+  listReset: { listStyle: 'none', margin: 0, padding: 0 },
   navigation: { display: 'flex', flexWrap: 'wrap', gap: 12 },
   navLink: { fontSize: 14, minWidth: 44 },
   link: {
@@ -369,7 +372,7 @@ export const styles = stylex.create({
   fullWidth: { width: '100%' },
   skip: {
     position: 'absolute',
-    top: 8,
+    top: 'calc(8px + env(safe-area-inset-top, 0px))',
     left: 24,
     zIndex: 20,
     transform: { default: 'translateY(-200%)', ':focus': 'translateY(0)' },

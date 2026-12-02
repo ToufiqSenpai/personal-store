@@ -23,7 +23,13 @@ export function SR12FAQ() {
   }, [])
 
   return (
-    <Accordion multiple keepMounted aria-label="FAQ SR12" {...stylex.props(styles.faqGrid)}>
+    <Accordion
+      multiple
+      keepMounted
+      hiddenUntilFound
+      aria-label="FAQ SR12"
+      {...stylex.props(styles.faqGrid)}
+    >
       {faqs.map((faq) => (
         <AccordionItem key={faq.id} value={faq.id} {...stylex.props(styles.faqItem)}>
           <AccordionHeader {...stylex.props(styles.faqHeader)}>

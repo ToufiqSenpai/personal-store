@@ -1,1 +1,7 @@
 @layer ui-sdk;
+
+@media (max-width: 767px) {
+  html {
+    scroll-padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  }
+}

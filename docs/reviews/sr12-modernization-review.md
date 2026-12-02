@@ -3,100 +3,15 @@
 - **Date:** 2026-12-01
 - **Scope:** `src/app/_frontend/sr12.tsx` and its supporting files (`sr12/-styles.ts`, `sr12/-theme.tsx`, `sr12/-faq.tsx`, `sr12/sr12.css`, `sr12/-content.ts`)
 - **References:** Modern Web Guidance — `optimize-image-priority`, `form-factor-adaptation`, `accessibility`, `search-hidden-content`, `respect-os-text-scale`, `color`
-- **Status:** Review only. No code changes applied.
+- **Status:** P1 items were fixed on 2026-12-02 and removed from this review. Remaining: P2, P3.
 
 ## Summary
 
 The page is already modern in many areas: correct heading hierarchy and landmarks, a skip link, touch targets ≥ 44px, explicit `:focus-visible` styles, `prefers-reduced-motion` handling, intrinsic image dimensions (no CLS), escaped JSON-LD, safe-area padding on the sticky CTA, and layered CSS.
 
-The remaining gaps are ordered below by impact: P1 (mobile viewport, focus, semantics), P2 (typography/OS scaling, metadata), P3 (nitpicks).
+The remaining gaps are ordered below by impact: P2 (typography/OS scaling, metadata), P3 (nitpicks). The P1 items (mobile viewport, focus, semantics) were fixed and removed.
 
 Contrast was measured and passes WCAG AA: brand/cream 9.1:1, muted/cream 6.5:1, cream/CTA 10.4:1, and even the `.75` opacity hover state is 5.1:1. No color fixes required.
-
----
-
-## P1 — Mobile viewport and focus
-
-### 3. `viewport-fit=cover` is missing although safe-area insets are used
-
-`sr12.tsx:29`, `-styles.ts:364`.
-
-Without `viewport-fit=cover`, `env(safe-area-inset-*)` resolves to `0` on iOS, so the safe-area padding is dead code and the sticky CTA can sit on the home indicator.
-
-```ts
-{ name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' }
-```
-
-### 4. The sticky CTA can obscure a focused element (WCAG 2.4.11)
-
-`form-factor-adaptation` requires `scroll-padding-bottom` on the scroll container equal to the bar height. Add to `sr12.layers.css`:
-
-```css
-@media (max-width: 767px) {
-  html { scroll-padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
-}
-```
-
-### 5. `height: 100vh` on the desktop hero
-
-`-styles.ts:17`. A fixed height prevents the hero from growing at 200% zoom or with enlarged text, so content can overlap the next section.
-
-```ts
-height: { default: 'auto', '@media (min-width: 768px)': '100dvh' },
-// safer:
-minHeight: { default: 'auto', '@media (min-width: 768px)': '100dvh' },
-```
-
----
-
-## P1 — Accessibility and semantics
-
-### 6. Closed FAQ panels cannot be revealed by Find in Page
-
-`-faq.tsx:26`. `keepMounted` panels are collapsed only with `height: 0`, so in-page search cannot reveal the answer text. `search-hidden-content` recommends `hidden="until-found"`. `@ui-sdk/react` already exposes the prop (`node_modules/@ui-sdk/react/dist/accordion.d.ts:14`):
-
-```tsx
-<Accordion multiple keepMounted hiddenUntilFound aria-label="FAQ SR12" ...>
-```
-
-Verify no manual `display: none` is applied to `faqPanel` (currently none, so this is safe).
-
-### 7. `<ol>` with `listStyle: none` loses list semantics in Safari
-
-`-styles.ts:224`. Per `accessibility`, add `role="list"` to the steps `<ol>`.
-
-### 8. Trust logo `alt` duplicates the visible label
-
-`sr12.tsx:170-177`. With `alt={item.label}` plus `<p>{item.label}</p>`, screen readers announce the label twice. The image is decorative relative to the adjacent text:
-
-```tsx
-alt=""
-```
-
-### 9. Nav name repeats the role name
-
-`sr12.tsx:111`. `aria-label="Navigasi SR12"` is announced as "Navigasi SR12, navigation". Use `aria-label="SR12"` or drop the label (there is only one `nav`).
-
-### 10. Every `<section>` is given `aria-labelledby`
-
-`sr12.tsx:98,159,190,227,267,278`. Each labeled section becomes a `region` landmark, and the guidance treats `region` as a last resort. Keep labels only for sections that are in-page navigation targets; rely on headings elsewhere.
-
-### 11. CTA `aria-label` duplicates the visible text
-
-`sr12.tsx:135,290,301`. The arrow icon is already `aria-hidden="true"`, so the accessible name is already correct. Remove the redundant `aria-label`.
-
-### 17. `<header>` is nested inside `<main>` and `<section>`, and sticky CTA sits outside any landmark
-
-`sr12.tsx:96-122`, `299-306`.
-
-- Placing `<header>` inside `<main>` and `<section>` strips its top-level `banner` landmark role. Move `<header>` before `<main>` as a sibling so `banner` and `main` landmarks are distinct.
-- `<div {...stylex.props(styles.sticky)}>` renders outside `<main>` without a landmark wrapper (`<aside>` or `<footer>`); `accessibility` recommends placing all page content inside landmarks.
-
-### 18. Navigation, trust items, and product cards lack `<ul>`/`<li>` list markup
-
-`sr12.tsx:111-121`, `167-184`, `201-223`.
-
-Only `#cara-order` uses `<ol>`. Wrapping repeated navigation links, trust items, and product cards in `<ul>`/`<li>` (with `role="list"` if `list-style: none` or `display: flex`/`grid` is used, to preserve Safari list semantics) lets screen readers announce item counts and skip lists.
 
 ---
 
@@ -172,6 +87,4 @@ If prices are not published, consider dropping `Product` entirely rather than sh
 
 ## Suggested execution order
 
-1. **P1 quick wins** — `viewport-fit=cover`, `scroll-padding-bottom`, `hiddenUntilFound`, `role="list"`, trust `alt=""`, nav label, drop redundant CTA labels.
-2. **P1/P2 layout** — `100dvh` min-height for the hero.
-3. **P2 refactor** — `rem` typography + `text-scale` meta, richer JSON-LD, OG dimensions, font format hint.
+1. **P2 refactor** — `rem` typography + `text-scale` meta, richer JSON-LD, OG dimensions, font format hint.

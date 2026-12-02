@@ -26,7 +26,7 @@ export const sr12Head = () => ({
     meta: [
       { title },
       { name: 'description', content: description },
-      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+      { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
       { property: 'og:type', content: 'website' },
       { property: 'og:locale', content: 'id_ID' },
       { property: 'og:title', content: title },
@@ -80,7 +80,7 @@ export const sr12Head = () => ({
         }).replaceAll('<', String.raw`\u003c`),
       },
     ],
-})
+  })
 
 export const Route = createFileRoute('/_frontend/sr12')({
   component: SR12Page,
@@ -102,34 +102,39 @@ export function SR12Page() {
       <a href="#sr12-main" {...stylex.props(styles.link, styles.skip)}>
         Langsung ke konten
       </a>
-      <main id="sr12-main" tabIndex={-1}>
-        <section
-          aria-labelledby="sr12-title"
-          {...stylex.props(styles.container, styles.heroSection)}
-        >
-          <header {...stylex.props(styles.header)}>
-            <div {...stylex.props(styles.brandLockup)}>
-              <img
-                src="/sr12-assets/logo.avif"
-                alt="SR12"
-                width={96}
-                height={39}
-                decoding="async"
-                {...stylex.props(styles.logo)}
-              />
-            </div>
-            <nav aria-label="Navigasi SR12" {...stylex.props(styles.navigation)}>
+      <header {...stylex.props(styles.container, styles.header)}>
+        <div {...stylex.props(styles.brandLockup)}>
+          <img
+            src="/sr12-assets/logo.avif"
+            alt="SR12"
+            width={96}
+            height={39}
+            decoding="async"
+            {...stylex.props(styles.logo)}
+          />
+        </div>
+        <nav>
+          <ul {...stylex.props(styles.listReset, styles.navigation)}>
+            <li>
               <a href="#produk" {...stylex.props(styles.link, styles.navLink)}>
                 Produk
               </a>
+            </li>
+            <li>
               <a href="#legalitas" {...stylex.props(styles.link, styles.navLink)}>
                 Legalitas
               </a>
+            </li>
+            <li>
               <a href="#cara-order" {...stylex.props(styles.link, styles.navLink)}>
                 Cara order
               </a>
-            </nav>
-          </header>
+            </li>
+          </ul>
+        </nav>
+      </header>
+      <main id="sr12-main" tabIndex={-1}>
+        <section {...stylex.props(styles.container, styles.heroSection)}>
           <div {...stylex.props(styles.hero)}>
             <div>
               <p {...stylex.props(styles.eyebrow)}>MITRA RESMI SR12</p>
@@ -141,10 +146,7 @@ export function SR12Page() {
                 terdaftar BPOM dan bersertifikat Halal untuk pemakaian harian yang aman.
               </p>
               <div {...stylex.props(styles.actions)}>
-                <Button
-                  render={<a href={whatsappUrl} aria-label="Konsultasi via WhatsApp" />}
-                  {...stylex.props(styles.button)}
-                >
+                <Button render={<a href={whatsappUrl} />} {...stylex.props(styles.button)}>
                   Konsultasi via WhatsApp <Arrow />
                 </Button>
                 <a href="#produk" {...stylex.props(styles.link)}>
@@ -178,26 +180,28 @@ export function SR12Page() {
             <h2 id="legalitas-title" {...stylex.props(styles.h2)}>
               Terdaftar Resmi, Aman Digunakan Setiap Hari
             </h2>
-            <div {...stylex.props(styles.trustGrid)}>
+            <ul role="list" {...stylex.props(styles.listReset, styles.trustGrid)}>
               {trust.map((item) => (
-                <article key={item.label} {...stylex.props(styles.trustItem)}>
-                  <img
-                    src={item.image}
-                    alt={item.label}
-                    width={64}
-                    height={64}
-                    loading="lazy"
-                    decoding="async"
-                    {...stylex.props(styles.trustLogo)}
-                  />
-                  <p {...stylex.props(styles.trustLabel)}>{item.label}</p>
-                  <p {...stylex.props(styles.trustText)}>{item.text}</p>
-                  <a href={item.url} {...stylex.props(styles.link, styles.source)}>
-                    {item.source} <Arrow />
-                  </a>
-                </article>
+                <li key={item.label}>
+                  <article {...stylex.props(styles.trustItem)}>
+                    <img
+                      src={item.image}
+                      alt=""
+                      width={64}
+                      height={64}
+                      loading="lazy"
+                      decoding="async"
+                      {...stylex.props(styles.trustLogo)}
+                    />
+                    <p {...stylex.props(styles.trustLabel)}>{item.label}</p>
+                    <p {...stylex.props(styles.trustText)}>{item.text}</p>
+                    <a href={item.url} {...stylex.props(styles.link, styles.source)}>
+                      {item.source} <Arrow />
+                    </a>
+                  </article>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </section>
 
@@ -214,32 +218,30 @@ export function SR12Page() {
               </h2>
             </div>
           </div>
-          <div {...stylex.props(styles.grid)}>
+          <ul role="list" {...stylex.props(styles.listReset, styles.grid)}>
             {products.map((product) => (
-              <article
-                key={product.id}
-                aria-labelledby={`${product.id}-title`}
-                {...stylex.props(styles.card)}
-              >
-                <figure {...stylex.props(styles.cardArt)}>
-                  <img
-                    src={product.image}
-                    srcSet={product.imageSrcSet}
-                    sizes={product.imageSrcSet ? '(min-width: 768px) 33vw, 100vw' : undefined}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    width={product.imageWidth}
-                    height={product.imageHeight}
-                    {...stylex.props(styles.cardImage)}
-                  />
-                </figure>
-                <h3 id={`${product.id}-title`} {...stylex.props(styles.h3, styles.cardTitle)}>
-                  {product.name}
-                </h3>
-              </article>
+              <li key={product.id}>
+                <article aria-labelledby={`${product.id}-title`} {...stylex.props(styles.card)}>
+                  <figure {...stylex.props(styles.cardArt)}>
+                    <img
+                      src={product.image}
+                      srcSet={product.imageSrcSet}
+                      sizes={product.imageSrcSet ? '(min-width: 768px) 33vw, 100vw' : undefined}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      width={product.imageWidth}
+                      height={product.imageHeight}
+                      {...stylex.props(styles.cardImage)}
+                    />
+                  </figure>
+                  <h3 id={`${product.id}-title`} {...stylex.props(styles.h3, styles.cardTitle)}>
+                    {product.name}
+                  </h3>
+                </article>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
 
         <section
@@ -251,7 +253,7 @@ export function SR12Page() {
           <h2 id="order-title" {...stylex.props(styles.h2)}>
             Cara order SR12
           </h2>
-          <ol {...stylex.props(styles.grid, styles.steps)}>
+          <ol role="list" {...stylex.props(styles.grid, styles.steps)}>
             <li {...stylex.props(styles.step)}>
               <span {...stylex.props(styles.stepNumber)}>1</span>
               <div>
@@ -282,11 +284,7 @@ export function SR12Page() {
           </ol>
         </section>
 
-        <section
-          id="faq"
-          aria-labelledby="faq-title"
-          {...stylex.props(styles.container, styles.section, styles.rule)}
-        >
+        <section id="faq" {...stylex.props(styles.container, styles.section, styles.rule)}>
           <p {...stylex.props(styles.eyebrow)}>Sebelum memutuskan</p>
           <h2 id="faq-title" {...stylex.props(styles.h2)}>
             Pertanyaan yang sering ditanyakan
@@ -294,7 +292,7 @@ export function SR12Page() {
           <SR12FAQ />
         </section>
 
-        <section id="kontak" aria-labelledby="contact-title" {...stylex.props(styles.contactBand)}>
+        <section id="kontak" {...stylex.props(styles.contactBand)}>
           <div {...stylex.props(styles.container, styles.section)}>
             <div {...stylex.props(styles.contactInner)}>
               <div>
@@ -306,7 +304,7 @@ export function SR12Page() {
                 </p>
               </div>
               <Button
-                render={<a href={whatsappUrl} aria-label="Tanyakan produk SR12" />}
+                render={<a href={whatsappUrl} />}
                 {...stylex.props(styles.button, styles.contactButton)}
               >
                 Tanyakan produk SR12 <Arrow />
@@ -314,15 +312,15 @@ export function SR12Page() {
             </div>
           </div>
         </section>
+        <div {...stylex.props(styles.sticky)}>
+          <Button
+            render={<a href={whatsappUrl} />}
+            {...stylex.props(styles.button, styles.fullWidth)}
+          >
+            Chat kami via WhatsApp <Arrow />
+          </Button>
+        </div>
       </main>
-      <div {...stylex.props(styles.sticky)}>
-        <Button
-          render={<a href={whatsappUrl} aria-label="Chat kami via WhatsApp" />}
-          {...stylex.props(styles.button, styles.fullWidth)}
-        >
-          Chat kami via WhatsApp <Arrow />
-        </Button>
-      </div>
     </SR12Theme>
   )
 }

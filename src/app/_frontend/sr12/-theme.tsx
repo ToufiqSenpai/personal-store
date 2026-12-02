@@ -44,6 +44,7 @@ const styles = stylex.create({
     fontSize: 16,
     lineHeight: 1.65,
     minHeight: '100dvh',
+    paddingTop: 'env(safe-area-inset-top, 0px)',
     paddingBottom: {
       default: 'calc(88px + env(safe-area-inset-bottom))',
       '@media (min-width: 768px)': 0,
