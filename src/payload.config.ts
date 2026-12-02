@@ -54,6 +54,9 @@ export default buildConfig({
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
   db: postgresAdapter({
+    // UUIDv7 keeps IDs time-ordered (index-friendly) while staying globally
+    // unique, so document IDs don't leak creation order or collide across envs.
+    idType: 'uuidv7',
     pool: {
       connectionString: process.env.DATABASE_URL || '',
     },
