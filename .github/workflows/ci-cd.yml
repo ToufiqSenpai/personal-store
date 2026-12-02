@@ -110,8 +110,11 @@ jobs:
         run: bun run migrate:status
 
       # Only applies migration files already committed to the repo.
+      # Production was pushed in dev mode before migrations were introduced, so
+      # its `payload_migrations` table still has a batch -1 dev record. The CLI
+      # would otherwise prompt interactively and exit 13 on a CI runner.
       - name: Apply pending migrations
-        run: bun run migrate
+        run: bun run migrate --force-accept-warning
 
   deploy:
     name: Deploy to VPS
