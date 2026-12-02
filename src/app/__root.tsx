@@ -7,7 +7,7 @@ export const Route = createRootRoute({
 
 function FrontendRoot({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="id" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
