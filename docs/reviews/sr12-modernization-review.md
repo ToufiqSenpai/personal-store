@@ -9,67 +9,9 @@
 
 The page is already modern in many areas: correct heading hierarchy and landmarks, a skip link, touch targets ≥ 44px, explicit `:focus-visible` styles, `prefers-reduced-motion` handling, intrinsic image dimensions (no CLS), escaped JSON-LD, safe-area padding on the sticky CTA, and layered CSS.
 
-The remaining gaps are ordered below by impact: P0 (performance/LCP), P1 (mobile viewport, focus, semantics), P2 (typography/OS scaling, metadata), P3 (nitpicks).
+The remaining gaps are ordered below by impact: P1 (mobile viewport, focus, semantics), P2 (typography/OS scaling, metadata), P3 (nitpicks).
 
 Contrast was measured and passes WCAG AA: brand/cream 9.1:1, muted/cream 6.5:1, cream/CTA 10.4:1, and even the `.75` opacity hover state is 5.1:1. No color fixes required.
-
----
-
-## P0 — Performance (LCP and asset weight)
-
-### 1. The 1.5 MB hero PNG is the LCP but has no `fetchpriority` or responsive variants
-
-`sr12.tsx:146`, asset `public/sr12-assets/hero-products.png` (1,497,899 bytes).
-
-`optimize-image-priority` requires `fetchpriority="high"` on the LCP candidate. Today the browser guesses, and a 1.5 MB PNG delays LCP directly. Also add a preload entry to `sr12Head.links`.
-
-```tsx
-<img
-  src="/sr12-assets/hero-products.png"
-  srcSet="/sr12-assets/hero-products-640.avif 640w, /sr12-assets/hero-products-960.avif 960w, /sr12-assets/hero-products-1372.avif 1372w"
-  sizes="(min-width: 768px) 40vw, 100vw"
-  fetchPriority="high"
-  decoding="async"
-  alt="Rangkaian produk SR12"
-  width={1372}
-  height={970}
-  {...stylex.props(styles.heroImage)}
-/>
-```
-
-```ts
-links: [
-  // ...
-  {
-    rel: 'preload',
-    as: 'image',
-    href: '/sr12-assets/hero-products-1372.avif',
-    fetchpriority: 'high',
-  },
-]
-```
-
-### 2. All assets are single large PNGs
-
-| Asset | Size |
-| --- | --- |
-| `facial-wash-green-tea.png` | 506 KB |
-| `acne-cream.png` | 519 KB |
-| `gomilku.png` | 158 KB |
-| `logo.png` | 177 KB |
-| `hero-products.png` | 1.5 MB |
-
-Product cards render at roughly one third of the container width on desktop, but the browser still downloads 1200×1200 files.
-
-- Generate AVIF/WebP variants and use `srcSet`/`sizes`.
-- Add `decoding="async"` everywhere.
-- Add `loading="lazy"` to the trust logos (`sr12.tsx:170`); that section is below the fold but currently loads eagerly.
-
-```tsx
-srcSet={`${product.image}?w=480 480w, ${product.image}?w=800 800w, ${product.image}?w=1200 1200w`}
-sizes="(min-width: 768px) 33vw, 100vw"
-decoding="async"
-```
 
 ---
 
@@ -230,7 +172,6 @@ If prices are not published, consider dropping `Product` entirely rather than sh
 
 ## Suggested execution order
 
-1. **P0** — image pipeline (AVIF/WebP variants, `srcSet`/`sizes`, `fetchPriority="high"` + preload for the hero, lazy trust logos).
-2. **P1 quick wins** — `viewport-fit=cover`, `scroll-padding-bottom`, `hiddenUntilFound`, `role="list"`, trust `alt=""`, nav label, drop redundant CTA labels.
-3. **P1/P2 layout** — `100dvh` min-height for the hero.
-4. **P2 refactor** — `rem` typography + `text-scale` meta, richer JSON-LD, OG dimensions, font format hint.
+1. **P1 quick wins** — `viewport-fit=cover`, `scroll-padding-bottom`, `hiddenUntilFound`, `role="list"`, trust `alt=""`, nav label, drop redundant CTA labels.
+2. **P1/P2 layout** — `100dvh` min-height for the hero.
+3. **P2 refactor** — `rem` typography + `text-scale` meta, richer JSON-LD, OG dimensions, font format hint.

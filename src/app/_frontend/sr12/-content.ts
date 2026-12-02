@@ -10,7 +10,10 @@ export const products = [
   {
     id: 'facial-wash-green-tea',
     name: 'Facial Wash Green Tea',
-    image: '/sr12-assets/facial-wash-green-tea.png',
+    image: '/sr12-assets/facial-wash-green-tea-265.avif',
+    imageSrcSet: undefined,
+    imageWidth: 265,
+    imageHeight: 970,
     category: 'Pembersih wajah',
     permit: null,
     halal: null,
@@ -23,7 +26,10 @@ export const products = [
   {
     id: 'gomilku',
     name: 'Gomilku',
-    image: '/sr12-assets/gomilku.png',
+    image: '/sr12-assets/gomilku-500.avif',
+    imageSrcSet: '/sr12-assets/gomilku-320.avif 320w, /sr12-assets/gomilku-500.avif 500w',
+    imageWidth: 500,
+    imageHeight: 500,
     category: 'Minuman',
     permit: 'MD 800911109616; MD 800911114616; MD 800911111616',
     halal: 'DIY-12040001620722',
@@ -43,7 +49,11 @@ export const products = [
   {
     id: 'acne-cream',
     name: 'Acne Cream',
-    image: '/sr12-assets/acne-cream.png',
+    image: '/sr12-assets/acne-cream-970.avif',
+    imageSrcSet:
+      '/sr12-assets/acne-cream-480.avif 480w, /sr12-assets/acne-cream-800.avif 800w, /sr12-assets/acne-cream-970.avif 970w',
+    imageWidth: 970,
+    imageHeight: 970,
     category: 'Krim perawatan wajah',
     permit: 'NA18220112083',
     halal: 'ID32110004846360223',
@@ -83,7 +93,7 @@ export const faqs = [
 export const trust = [
   {
     label: 'Terdaftar di BPOM',
-    image: '/sr12-assets/bpom-logo.png',
+    image: '/sr12-assets/bpom-logo.avif',
     text: 'Seluruh rangkaian SR12 telah lulus uji keamanan dan memiliki izin edar resmi.',
     source: 'Cek di BPOM',
     url: 'https://cekbpom.pom.go.id',

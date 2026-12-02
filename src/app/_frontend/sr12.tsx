@@ -43,6 +43,15 @@ export const sr12Head = () => ({
     ],
     links: [
       { rel: 'canonical', href: canonical },
+      {
+        rel: 'preload',
+        as: 'image',
+        href: '/sr12-assets/hero-products-1372.avif',
+        imageSrcSet:
+          '/sr12-assets/hero-products-640.avif 640w, /sr12-assets/hero-products-960.avif 960w, /sr12-assets/hero-products-1372.avif 1372w',
+        imageSizes: '(min-width: 768px) 40vw, 100vw',
+        fetchPriority: 'high' as const,
+      },
       { rel: 'stylesheet', href: layerStyles },
       { rel: 'stylesheet', href: fontStyles },
       ...(import.meta.env.DEV ? [{ rel: 'stylesheet', href: '/virtual:stylex.css' }] : []),
@@ -101,10 +110,11 @@ export function SR12Page() {
           <header {...stylex.props(styles.header)}>
             <div {...stylex.props(styles.brandLockup)}>
               <img
-                src="/sr12-assets/logo.png"
+                src="/sr12-assets/logo.avif"
                 alt="SR12"
                 width={96}
                 height={39}
+                decoding="async"
                 {...stylex.props(styles.logo)}
               />
             </div>
@@ -144,7 +154,11 @@ export function SR12Page() {
             </div>
             <figure {...stylex.props(styles.heroArt)}>
               <img
-                src="/sr12-assets/hero-products.png"
+                src="/sr12-assets/hero-products-1372.avif"
+                srcSet="/sr12-assets/hero-products-640.avif 640w, /sr12-assets/hero-products-960.avif 960w, /sr12-assets/hero-products-1372.avif 1372w"
+                sizes="(min-width: 768px) 40vw, 100vw"
+                fetchPriority="high"
+                decoding="async"
                 alt="Rangkaian produk SR12"
                 width={1372}
                 height={970}
@@ -172,6 +186,8 @@ export function SR12Page() {
                     alt={item.label}
                     width={64}
                     height={64}
+                    loading="lazy"
+                    decoding="async"
                     {...stylex.props(styles.trustLogo)}
                   />
                   <p {...stylex.props(styles.trustLabel)}>{item.label}</p>
@@ -208,10 +224,13 @@ export function SR12Page() {
                 <figure {...stylex.props(styles.cardArt)}>
                   <img
                     src={product.image}
+                    srcSet={product.imageSrcSet}
+                    sizes={product.imageSrcSet ? '(min-width: 768px) 33vw, 100vw' : undefined}
                     alt=""
                     loading="lazy"
-                    width={1200}
-                    height={1200}
+                    decoding="async"
+                    width={product.imageWidth}
+                    height={product.imageHeight}
                     {...stylex.props(styles.cardImage)}
                   />
                 </figure>
