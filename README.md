@@ -26,7 +26,7 @@ That's it! Changes made in `./src` will be reflected in your app. Follow the on-
 
 #### Docker (Optional)
 
-`docker compose up -d` builds and runs the production image locally. The app is reachable at `http://localhost:3000`; Cloudflare Tunnel is only needed on the server.
+`docker compose up -d` builds and runs the production image locally. The app is reachable at `http://localhost:8080` (and at `http://<tailscale-ip>:8080` from other tailnet devices); Cloudflare Tunnel is only needed on the server.
 
 ## Production
 
@@ -84,7 +84,7 @@ On the VPS, create the `DEPLOY_PATH` directory and put a filled-in `.env` there 
 
 ### Cloudflare Tunnel
 
-Create a remotely-managed tunnel in Cloudflare Zero Trust → Networks → Tunnels. Copy its token into `TUNNEL_TOKEN`, then add a public hostname that routes to `http://payload:3000` (the Docker service name). Set `SR12_SITE_URL` to that public hostname. For `sr12.mhmtaufiq.my.id`, the app's root route renders the same SR12 page as `/sr12`. Do not add a tunnel `path` or an edge URL rewrite for `/`: those only change matching/SSR and leave the browser URL at `/`, which causes a hydration mismatch and a visible flash on reload. The tunnel is the only public entrypoint; port 3000 is bound to `127.0.0.1` only.
+Create a remotely-managed tunnel in Cloudflare Zero Trust → Networks → Tunnels. Copy its token into `TUNNEL_TOKEN`, then add a public hostname that routes to `http://payload:3000` (the Docker service name). Set `SR12_SITE_URL` to that public hostname. For `sr12.mhmtaufiq.my.id`, the app's root route renders the same SR12 page as `/sr12`. Do not add a tunnel `path` or an edge URL rewrite for `/`: those only change matching/SSR and leave the browser URL at `/`, which causes a hydration mismatch and a visible flash on reload. The tunnel is the only public entrypoint over the internet. For private admin access, the compose file also binds host port `8080` to the app's container port `3000` on all interfaces so it is reachable over Tailscale (`http://<tailscale-ip>:8080`). If the host has a public IP, restrict `8080` to the Tailscale subnet (`100.64.0.0/10`) in the host firewall — the container bind itself does not filter sources.
 
 Consider protecting `/admin/*` and `/api/mastra/*` with a Cloudflare Access application — `/api/mastra` exposes the agent API and is not authenticated by the app itself.
 

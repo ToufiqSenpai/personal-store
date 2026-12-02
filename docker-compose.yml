@@ -9,8 +9,9 @@ services:
       # Must override any NODE_ENV in .env so the built app is served, not Vite dev.
       NODE_ENV: production
     ports:
-      # Local debugging only. The public entrypoint is the Cloudflare Tunnel.
-      - '127.0.0.1:3000:3000'
+      # Bound to all interfaces so the admin dashboard is reachable over Tailscale.
+      # Host port is intentionally not 3000; the container still serves on 3000.
+      - '0.0.0.0:8080:3000'
     volumes:
       # Fallback for local uploads when R2 credentials are not configured.
       - media:/app/media
