@@ -151,7 +151,7 @@ jobs:
             TMP_CLONE=$(mktemp -d)
             git clone --depth 1 https://github.com/ToufiqSenpai/personal-store.git "$TMP_CLONE"
             if [ -f docker-compose.yml ]; then
-              cp "$TMP_CLONE/docker-compose.yml" "$DEPLOY_PATH/docker-compose.yml"
+              cp "$TMP_CLONE/docker-compose.yml" ./docker-compose.yml
             else
               cp -a "$TMP_CLONE"/. .
             fi
