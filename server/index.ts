@@ -20,10 +20,6 @@ import { MastraElysiaServer } from './mastra-elysia-adapter.ts'
 
 const PORT = Number(process.env.PORT ?? 3000)
 const isDev = process.env.NODE_ENV !== 'production'
-
-if (!process.env.SERVER_URL) {
-  throw new Error('SERVER_URL environment variable is required')
-}
 const CLIENT_DIR = resolve(process.cwd(), 'dist/client')
 const SERVER_ENTRY = resolve(process.cwd(), process.env.SERVER_ENTRY ?? 'dist/server/server.js')
 
