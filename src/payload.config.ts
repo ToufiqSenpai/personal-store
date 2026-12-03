@@ -70,6 +70,12 @@ export default buildConfig({
     mcpPlugin({
       oauth: false,
       access: ({ req }) => Boolean(req.user),
+      collections: {
+        products: {},
+        variants: {},
+        variantTypes: {},
+        variantOptions: {},
+      },
     }),
   ],
   storage: [
