@@ -67,7 +67,12 @@ export default buildConfig({
     fallback: true,
     defaultLocale: 'en',
   },
-  plugins: [mcpPlugin({})],
+  plugins: [
+    mcpPlugin({
+      oauth: false,
+      access: ({ req }) => Boolean(req.user),
+    }),
+  ],
   storage: [
     s3Storage({
       enabled: r2Enabled,
